@@ -1,0 +1,38 @@
+# Дополнительная проверка стандартным модулем ast (не заменяет анализаторы)
+
+## before
+src/ru/__init__.py: AST OK
+src/ru/hse/Account.py: AST OK
+src/ru/hse/IAccountDataSource.py: AST OK
+src/ru/hse/IAuthorizationSource.py: AST OK
+src/ru/hse/OperationException.py: AST OK
+src/ru/hse/OperationResponse.py: AST OK
+src/ru/hse/__init__.py: AST OK
+src/ru/hse/client/AccountManager.py: IndentationError line 117: unindent does not match any outer indentation level
+src/ru/hse/client/ApiClient.py: AST OK
+src/ru/hse/client/Client.py: AST OK
+src/ru/hse/client/__init__.py: AST OK
+tests/ru/hse/client/TestServerClientSystem.py: AST OK
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py: AST OK
+tests/ru/hse/client/TestServerlessAccountModuleData.py: AST OK
+tests/ru/hse/client/TestServerlessClientIntegrationAuth.py: AST OK
+tests/ru/hse/client/TestServerlessClientIntegrationData.py: AST OK
+
+## after
+src/ru/__init__.py: AST OK
+src/ru/hse/Account.py: AST OK
+src/ru/hse/IAccountDataSource.py: AST OK
+src/ru/hse/IAuthorizationSource.py: AST OK
+src/ru/hse/OperationException.py: AST OK
+src/ru/hse/OperationResponse.py: AST OK
+src/ru/hse/__init__.py: AST OK
+src/ru/hse/client/AccountManager.py: AST OK
+src/ru/hse/client/ApiClient.py: AST OK
+src/ru/hse/client/Client.py: AST OK
+src/ru/hse/client/__init__.py: AST OK
+tests/ru/hse/client/TestServerClientSystem.py: AST OK
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py: AST OK
+tests/ru/hse/client/TestServerlessAccountModuleData.py: AST OK
+tests/ru/hse/client/TestServerlessClientIntegrationAuth.py: AST OK
+tests/ru/hse/client/TestServerlessClientIntegrationData.py: AST OK
+tests/test_static_regressions.py: AST OK

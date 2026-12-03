@@ -1,0 +1,64 @@
+FF...................................................................... [ 80%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+_____________ TestServerClientSystem.test_client_register_success ______________
+
+self = <TestServerClientSystem.TestServerClientSystem object at 0x7fca49d44190>
+
+    def test_client_register_success(self):
+        #arrange
+        rand_value = randint(0, 2000)
+        login = f"loginRegisterCorrect_{rand_value}"
+    
+        #act
+>       account = self.client.register(login, "somePassword")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/ru/hse/client/TestServerClientSystem.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/ru/hse/client/Client.py:41: in register
+    self._handle_exceptions(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <ru.hse.client.Client.Client object at 0x7fca49c456a0>, start = 0
+fatal_codes = {5, 9, 10, 11}
+
+    def _handle_exceptions(self, start: int, fatal_codes: set[int]) -> None:
+        for exc in self.account_manager.get_exceptions()[start:]:
+            if exc.response.code in fatal_codes:
+>               raise exc
+E               ru.hse.OperationException.OperationException: UNDEFINED ERROR[2|rO0ABXNyAA5qYXZhLmxhbmcuTG9uZzuL5JDMjyPfAgABSgAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAAAAAAAA==]
+
+src/ru/hse/client/Client.py:32: OperationException
+_______________ TestServerClientSystem.test_client_login_success _______________
+
+self = <TestServerClientSystem.TestServerClientSystem object at 0x7fca49d44910>
+
+    def test_client_login_success(self):
+        #arrange
+        rand_value = randint(0, 2000)
+        login = f"loginCorrectForRelogin_{rand_value}"
+>       account = self.client.register(login, "somePassword")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/ru/hse/client/TestServerClientSystem.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/ru/hse/client/Client.py:41: in register
+    self._handle_exceptions(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <ru.hse.client.Client.Client object at 0x7fca49ca8690>, start = 0
+fatal_codes = {5, 9, 10, 11}
+
+    def _handle_exceptions(self, start: int, fatal_codes: set[int]) -> None:
+        for exc in self.account_manager.get_exceptions()[start:]:
+            if exc.response.code in fatal_codes:
+>               raise exc
+E               ru.hse.OperationException.OperationException: UNDEFINED ERROR[2|rO0ABXNyAA5qYXZhLmxhbmcuTG9uZzuL5JDMjyPfAgABSgAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAAAAAAAQ==]
+
+src/ru/hse/client/Client.py:32: OperationException
+=========================== short test summary info ============================
+FAILED tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_register_success - ru.hse.OperationException.OperationException: UNDEFINED ERROR[2|rO0ABXNyAA5qYXZhLmxhbmcuTG9uZzuL5JDMjyPfAgABSgAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAAAAAAAA==]
+FAILED tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_login_success - ru.hse.OperationException.OperationException: UNDEFINED ERROR[2|rO0ABXNyAA5qYXZhLmxhbmcuTG9uZzuL5JDMjyPfAgABSgAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAAAAAAAQ==]
+2 failed, 87 passed in 6.22s
+Exit code: 1
